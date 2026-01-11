@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>স্বাদলহরী</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#c5a34f",
+                        "background-light": "#fffaf0",
+                        "background-dark": "#2a2214",
+                        "text-light": "#3e2d0f",
+                        "text-dark": "#f7eedf",
+                        "accent-light": "#f2e9d8",
+                        "accent-dark": "#3d3221",
+                        "secondary-text-light": "#8b6e4a",
+                        "secondary-text-dark": "#bda07b"
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"],
+                        "bengali": ["Hind Siliguri", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        .mobile-menu-open {
+            display: flex !important;
+        }
+        @media (max-width: 768px) {
+            body.menu-open {
+                overflow: hidden;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark">
+<div class="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<div class="px-4 md:px-10 lg:px-20 xl:px-40 flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col max-w-6xl flex-1">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-accent-light dark:border-accent-dark px-4 sm:px-6 md:px-10 py-3 sticky top-0 bg-background-light dark:bg-background-dark z-50 shadow-sm">
+<div class="flex items-center gap-4 text-text-light dark:text-text-dark">
+<div class="size-8">
+<svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-12h2v4h-2zm0 6h2v2h-2z" opacity="0.3"></path>
+<path d="M12.92 7.08c-.62-.62-1.7-.62-2.32 0l-4.5 4.5c-.62.62-.62 1.7 0 2.32.62.62 1.7.62 2.32 0L12 10.32l3.58 3.58c.62.62 1.7.62 2.32 0 .62-.62.62-1.7 0-2.32l-4.98-4.98z"></path>
+</svg>
+</div>
+<h2 class="text-2xl font-bold leading-tight tracking-[-0.015em] font-bengali">স্বাদলহরী</h2>
+</div>
+<nav class="hidden md:flex flex-1 justify-end items-center gap-8">
+<div class="flex items-center gap-9">
+<a class="text-sm font-medium leading-normal hover:text-primary" href="#">Home</a>
+<a class="text-sm font-medium leading-normal hover:text-primary" href="#">Pickles</a>
+<a class="text-sm font-medium leading-normal hover:text-primary" href="#">Pitha</a>
+<a class="text-sm font-medium leading-normal hover:text-primary" href="#">Our Story</a>
+<a class="text-sm font-medium leading-normal hover:text-primary" href="#contact">Contact</a>
+</div>
+<div class="flex items-center gap-4">
+<a href="#cart" class="text-text-light dark:text-text-dark hover:text-primary relative">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+</svg>
+<span class="absolute -top-2 -right-2 bg-primary text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold">0</span>
+</a>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">Shop Now</span>
+</button>
+</div>
+</nav>
+<div class="md:hidden flex items-center gap-4">
+<a href="#cart" class="text-text-light dark:text-text-dark hover:text-primary relative">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+</svg>
+<span class="absolute -top-2 -right-2 bg-primary text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold">0</span>
+</a>
+<button id="mobile-menu-btn" class="text-text-light dark:text-text-dark p-2 hover:bg-accent-light dark:hover:bg-accent-dark rounded-lg transition-colors duration-200">
+<svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+</svg>
+<svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+</svg>
+</button>
+</div>
+<nav id="mobile-menu" class="hidden md:hidden fixed inset-0 top-16 left-0 right-0 bg-background-light dark:bg-background-dark border-b border-accent-light dark:border-accent-dark z-40 flex flex-col gap-4 p-6 animate-in slide-in-from-top duration-200">
+<a class="text-base font-medium leading-normal hover:text-primary hover:bg-accent-light dark:hover:bg-accent-dark p-3 rounded-lg transition-colors duration-200" href="#" onclick="document.getElementById('mobile-menu').classList.add('hidden'); document.getElementById('mobile-menu-btn').classList.remove('active');">Home</a>
+<a class="text-base font-medium leading-normal hover:text-primary hover:bg-accent-light dark:hover:bg-accent-dark p-3 rounded-lg transition-colors duration-200" href="#" onclick="document.getElementById('mobile-menu').classList.add('hidden'); document.getElementById('mobile-menu-btn').classList.remove('active');">Pickles</a>
+<a class="text-base font-medium leading-normal hover:text-primary hover:bg-accent-light dark:hover:bg-accent-dark p-3 rounded-lg transition-colors duration-200" href="#" onclick="document.getElementById('mobile-menu').classList.add('hidden'); document.getElementById('mobile-menu-btn').classList.remove('active');">Pitha</a>
+<a class="text-base font-medium leading-normal hover:text-primary hover:bg-accent-light dark:hover:bg-accent-dark p-3 rounded-lg transition-colors duration-200" href="#" onclick="document.getElementById('mobile-menu').classList.add('hidden'); document.getElementById('mobile-menu-btn').classList.remove('active');">Our Story</a>
+<a class="text-base font-medium leading-normal hover:text-primary hover:bg-accent-light dark:hover:bg-accent-dark p-3 rounded-lg transition-colors duration-200" href="#contact" onclick="document.getElementById('mobile-menu').classList.add('hidden'); document.getElementById('mobile-menu-btn').classList.remove('active');">Contact</a>
+<button class="flex w-full items-center justify-center overflow-hidden rounded-lg h-11 px-6 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-opacity-90 transition-all duration-200 mt-4" onclick="document.getElementById('mobile-menu').classList.add('hidden'); document.getElementById('mobile-menu-btn').classList.remove('active');">
+<span>Shop Now</span>
+</button>
+</nav>
+</header>
+<main class="flex flex-col gap-10 md:gap-16 py-10 md:py-16">
+<div class="px-4 sm:px-6 md:px-10">
+<div class="relative flex min-h-[480px] flex-col gap-6 rounded-xl bg-cover bg-center bg-no-repeat items-center justify-center p-4 text-center" data-alt="A vibrant display of various homemade pickles and pithas on a rustic wooden table." style='background-image: linear-gradient(rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.6) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuAk9SL2TS6AEppR_h0lPPCTMFPPrbQnEKmW1RBMIQC2OE5MKuSAECqtoNFUHQxWarZaFXyI8rRki4AlSxk2YxXU8L06FJm-4OzntrpAOALGrsDpdWEQjs79F3kdsyHBANrwYh4o4o5IVCcaqsmDJd55sMiZ6LY54lmn1iA7Go-7jsWLSsXN8MmNl6AYhT4ImVy1qaJRSPWlJXxtSbCZuT59vGiVOb6dE0yva4ZmnR5KK459-ql904JgKLU3UrHmrKuZN7JzwOLYsPcE");'>
+<div class="flex flex-col gap-4 max-w-3xl">
+<h1 class="text-white text-4xl sm:text-5xl md:text-7xl font-black leading-tight tracking-tighter font-bengali">
+                                    স্বাদলহরী
+                                </h1>
+<h2 class="text-white text-base sm:text-lg md:text-xl font-normal leading-normal px-4">
+                                    Authentic Bengali pickles and pithas, made with love and generations of tradition.
+                                </h2>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] mt-4 hover:shadow-lg hover:scale-105 transition-all duration-300 hover:bg-opacity-90">
+<span class="truncate">Explore Our Products</span>
+</button>
+</div>
+</div>
+<section class="flex flex-col gap-4">
+<h2 class="text-2xl font-bold leading-tight tracking-[-0.015em] px-4 sm:px-6 md:px-10">Our Products</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 px-4 sm:px-6 md:px-10">
+<div class="flex flex-col gap-4 rounded-lg bg-white dark:bg-accent-dark shadow-md border border-accent-light dark:border-accent-dark">
+<img src="spicy_mango_pickle.jpg" alt="A jar of spicy mango pickle" class="w-full h-full object-cover rounded-t-lg" />
+<div class="flex flex-col flex-1 justify-between p-4 pt-0 gap-4">
+<div>
+<p class="text-base font-semibold leading-normal">Spicy Mango Pickle</p>
+<p class="text-secondary-text-light dark:text-secondary-text-dark text-sm font-normal leading-normal">A fiery blend of raw mangoes and traditional spices.</p>
+</div>
+<button onclick="addToCart(event)" data-product="Spicy Mango Pickle" data-price="550" data-image="spicy_mango_pickle.jpg" class="flex w-full min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-accent-light dark:bg-background-dark text-text-light dark:text-text-dark text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary hover:text-white transition-all duration-300 hover:shadow-md">
+<span class="truncate">Add to Cart - 550 BDT</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-lg bg-white dark:bg-accent-dark shadow-md border border-accent-light dark:border-accent-dark">
+<img src="boroi_r_achar.jpg" alt="Boroier Achar - Star gooseberry pickle" class="w-full h-full object-cover rounded-t-lg" />
+<div class="flex flex-col flex-1 justify-between p-4 pt-0 gap-4">
+<div>
+<p class="text-base font-semibold leading-normal">Boroier Achar (বরই আচার)</p>
+<p class="text-secondary-text-light dark:text-secondary-text-dark text-sm font-normal leading-normal">Tangy star gooseberry pickle with a perfect blend of spices.</p>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<span class="text-secondary-text-light dark:text-secondary-text-dark line-through text-sm">450 BDT</span>
+<span class="text-primary font-bold text-sm">20% OFF</span>
+</div>
+<button onclick="addToCart(event)" data-product="Boroier Achar (বরই আচার)" data-price="360" data-image="boroi_r_achar.jpg" class="flex w-full min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:shadow-lg hover:scale-105 transition-all duration-300 hover:bg-opacity-90">
+<span class="truncate">Add to Cart - 360 BDT</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-lg bg-white dark:bg-accent-dark shadow-md border border-accent-light dark:border-accent-dark">
+<img src="jolpai_achar.jpg" alt="Jolpaier Achar - Olive pickle" class="w-full h-full object-cover rounded-t-lg" />
+<div class="flex flex-col flex-1 justify-between p-4 pt-0 gap-4">
+<div>
+<p class="text-base font-semibold leading-normal">Jolpaier Achar (জলপাই আচার)</p>
+<p class="text-secondary-text-light dark:text-secondary-text-dark text-sm font-normal leading-normal">Traditional Bengali olive pickle with aromatic spices.</p>
+</div>
+<button onclick="addToCart(event)" data-product="Jolpaier Achar (জলপাই আচার)" data-price="480" data-image="jolpai_achar.jpg" class="flex w-full min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-accent-light dark:bg-background-dark text-text-light dark:text-text-dark text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary hover:text-white transition-all duration-300 hover:shadow-md">
+<span class="truncate">Add to Cart - 480 BDT</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-lg bg-white dark:bg-accent-dark shadow-md border border-accent-light dark:border-accent-dark">
+<img src="chalta_achar.jpg" alt="Chaltar Achar - Wood apple pickle" class="w-full h-full object-cover rounded-t-lg" />
+<div class="flex flex-col flex-1 justify-between p-4 pt-0 gap-4">
+<div>
+<p class="text-base font-semibold leading-normal">Chaltar Achar (চালতার আচার)</p>
+<p class="text-secondary-text-light dark:text-secondary-text-dark text-sm font-normal leading-normal">Unique wood apple pickle with rich, tangy flavor.</p>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<span class="text-secondary-text-light dark:text-secondary-text-dark line-through text-sm">600 BDT</span>
+<span class="text-primary font-bold text-sm">15% OFF</span>
+</div>
+<button onclick="addToCart(event)" data-product="Chaltar Achar (চালতার আচার)" data-price="510" data-image="chalta_achar.jpg" class="flex w-full min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:shadow-lg hover:scale-105 transition-all duration-300">
+<span class="truncate">Add to Cart - 510 BDT</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-lg bg-white dark:bg-accent-dark shadow-md border border-accent-light dark:border-accent-dark">
+<img src="coconut_pitha.jpg" alt="A plate of sweet coconut pithas" class="w-full h-full object-cover rounded-t-lg" />
+<div class="flex flex-col flex-1 justify-between p-4 pt-0 gap-4">
+<div>
+<p class="text-base font-semibold leading-normal">Sweet Coconut Pitha</p>
+<p class="text-secondary-text-light dark:text-secondary-text-dark text-sm font-normal leading-normal">Delicate rice flour dumplings filled with sweet coconut and jaggery.</p>
+</div>
+<button onclick="addToCart(event)" data-product="Sweet Coconut Pitha" data-price="650" data-image="coconut_pitha.jpg" class="flex w-full min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-accent-light dark:bg-background-dark text-text-light dark:text-text-dark text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary hover:text-white transition-all duration-300">
+<span class="truncate">Add to Cart - 650 BDT</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-lg bg-white dark:bg-accent-dark shadow-md border border-accent-light dark:border-accent-dark">
+<img src="chitoi_piths.jpg" alt="Chitoi Pitha - Rice pancakes" class="w-full h-full object-cover rounded-t-lg" />
+<div class="flex flex-col flex-1 justify-between p-4 pt-0 gap-4">
+<div>
+<p class="text-base font-semibold leading-normal">Chitoi Pitha (চিতই পিঠা)</p>
+<p class="text-secondary-text-light dark:text-secondary-text-dark text-sm font-normal leading-normal">Traditional rice pancakes, soft and fluffy with honeycomb texture.</p>
+</div>
+<button onclick="addToCart(event)" data-product="Chitoi Pitha (চিতই পিঠা)" data-price="400" data-image="chitoi_piths.jpg" class="flex w-full min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-accent-light dark:bg-background-dark text-text-light dark:text-text-dark text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary hover:text-white transition-all duration-300">
+<span class="truncate">Add to Cart - 400 BDT</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-lg bg-white dark:bg-accent-dark shadow-md border border-accent-light dark:border-accent-dark">
+<img src="vapa_pitha.jpg" alt="Vapa Pitha - Steamed rice cakes" class="w-full h-full object-cover rounded-t-lg" />
+<div class="flex flex-col flex-1 justify-between p-4 pt-0 gap-4">
+<div>
+<p class="text-base font-semibold leading-normal">Vapa Pitha (ভাপা পিঠা)</p>
+<p class="text-secondary-text-light dark:text-secondary-text-dark text-sm font-normal leading-normal">Steamed rice cakes with jaggery, soft and aromatic.</p>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<span class="text-secondary-text-light dark:text-secondary-text-dark line-through text-sm">550 BDT</span>
+<span class="text-primary font-bold text-sm">10% OFF</span>
+</div>
+<button onclick="addToCart(event)" data-product="Vapa Pitha (ভাপা পিঠা)" data-price="495" data-image="vapa_pitha.jpg" class="flex w-full min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:shadow-lg hover:scale-105 transition-all duration-300">
+<span class="truncate">Add to Cart - 495 BDT</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-lg bg-white dark:bg-accent-dark shadow-md border border-accent-light dark:border-accent-dark">
+<img src="patishapta_pitha.jpg" alt="Patishapta Pitha - Rolled crepes" class="w-full h-full object-cover rounded-t-lg" />
+<div class="flex flex-col flex-1 justify-between p-4 pt-0 gap-4">
+<div>
+<p class="text-base font-semibold leading-normal">Patishapta Pitha (পাটিসাপটা পিঠা)</p>
+<p class="text-secondary-text-light dark:text-secondary-text-dark text-sm font-normal leading-normal">Thin rice crepes rolled with sweet coconut and kheer filling.</p>
+</div>
+<button onclick="addToCart(event)" data-product="Patishapta Pitha (পাটিসাপটা পিঠা)" data-price="700" data-image="patishapta_pitha.jpg" class="flex w-full min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-accent-light dark:bg-background-dark text-text-light dark:text-text-dark text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary hover:text-white transition-all duration-300">
+<span class="truncate">Add to Cart - 700 BDT</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-lg bg-white dark:bg-accent-dark shadow-md border border-accent-light dark:border-accent-dark">
+<img src="lemon_pickle.jpg" alt="A jar of tangy lemon pickle" class="w-full h-full object-cover rounded-t-lg" />
+<div class="flex flex-col flex-1 justify-between p-4 pt-0 gap-4">
+<div>
+<p class="text-base font-semibold leading-normal">Tangy Lemon Pickle</p>
+<p class="text-secondary-text-light dark:text-secondary-text-dark text-sm font-normal leading-normal">A zesty and flavorful pickle made with fresh lemons.</p>
+</div>
+<button onclick="addToCart(event)" data-product="Tangy Lemon Pickle" data-price="500" data-image="lemon_pickle.jpg" class="flex w-full min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-accent-light dark:bg-background-dark text-text-light dark:text-text-dark text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary hover:text-white transition-all duration-300">
+<span class="truncate">Add to Cart - 500 BDT</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-lg bg-white dark:bg-accent-dark shadow-md border border-accent-light dark:border-accent-dark">
+<img src="assorted_pitha.jpg" alt="An assorted platter of various pithas" class="w-full h-full object-cover rounded-t-lg" />
+<div class="flex flex-col flex-1 justify-between p-4 pt-0 gap-4">
+<div>
+<p class="text-base font-semibold leading-normal">Assorted Pitha Platter</p>
+<p class="text-secondary-text-light dark:text-secondary-text-dark text-sm font-normal leading-normal">A selection of our most popular pitha, perfect for sharing.</p>
+</div>
+<button onclick="addToCart(event)" data-product="Assorted Pitha Platter" data-price="1200" data-image="assorted_pitha.jpg" class="flex w-full min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-accent-light dark:bg-background-dark text-text-light dark:text-text-dark text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary hover:text-white transition-all duration-300">
+<span class="truncate">Add to Cart - 1200 BDT</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<section class="px-4 sm:px-6 md:px-10">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center rounded-lg bg-accent-light dark:bg-accent-dark p-6 sm:p-8 md:p-12">
+<div class="w-full h-64 md:h-full rounded-lg bg-cover bg-center" data-alt="A warm, inviting photo of the family founders cooking together in a rustic kitchen." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBx7LYzM5wIST0ugbS77RpNJc6LWcVlCw6p0_q-7P4XDiHNGvisYy_xlq3yU8Xp9oe7uGkrvvmXhVcjmXA0XiyrcEg9ZAOOHvOREgKtszn2bn4RR2BAfSBFYFgByla2GSa7iumO19OXPMicZ9OYX1A9Y-jWB7HD9ntJaHBBQKkwss8fVKNS2TwKZwRQvqAPYpvsnmEwTUOhy3DTJYw7wb2wi_EQX9U2glY5uyO26tyCKIL3DrUB5Xi4WwBAxg-5TSKp-sIYyPVlMFXA");'></div>
+<div class="flex flex-col gap-4">
+<h2 class="text-3xl font-bold leading-tight tracking-[-0.015em]">Our Story</h2>
+<p class="text-base font-normal leading-relaxed text-secondary-text-light dark:text-secondary-text-dark">
+                                    স্বাদলহরী began in our family kitchen, where generations-old recipes were passed down with love. We started by sharing our homemade creations with friends and neighbors, and their overwhelming appreciation inspired us to bring our traditions to a wider audience. We are committed to using only the freshest, locally-sourced ingredients, ensuring that every bite is a taste of home. Our passion is to share the authentic flavors of our heritage, crafted with care and a deep respect for quality.
+                                </p>
+</div>
+</div>
+</section>
+<section class="flex flex-col gap-8 text-center px-4 sm:px-6 md:px-10">
+<h2 class="text-2xl font-bold leading-tight tracking-[-0.015em]">What Our Customers Say</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="flex flex-col items-center gap-4 p-6 rounded-lg bg-white dark:bg-accent-dark border border-accent-light dark:border-accent-dark">
+<img alt="Customer photo" class="w-20 h-20 rounded-full object-cover" src="https://ui-avatars.com/api/?name=Sarah+J&background=c5a34f&color=fff&size=128"/>
+<p class="text-secondary-text-light dark:text-secondary-text-dark italic">"The mango pickle is just like my grandmother used to make! It's the perfect balance of spicy and tangy. I'm a customer for life."</p>
+<p class="font-bold">- Sarah J.</p>
+</div>
+<div class="flex flex-col items-center gap-4 p-6 rounded-lg bg-white dark:bg-accent-dark border border-accent-light dark:border-accent-dark">
+<img alt="Customer photo" class="w-20 h-20 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmLA6PTz5gPHanwsDQeaJOGVSeI1kDVuijUFK5rwRQGC9NbJh9xhk5tbTFxvhSRZ0NuETvc-JrHMqDVYMWHDF9J2cBN9f-6TlqnRKGrvylqWs48vN0eqgKtjDSYSImFSEpB_Y-f9A4wg3FICDe_Xx5g1AgzBARXDePxIsPTn8whi4_CmeFI7iENhY4c1RApaC03iM8l3nEXqEUjfs92d_f-m6u1eMukIZJVy-XhqU4Bcfq9f2UYa_Mex81NLpZHgnqITiANEAwVvQZ"/>
+<p class="text-secondary-text-light dark:text-secondary-text-dark italic">"I ordered the assorted pitha platter for a family gathering, and it was a huge hit! Every single one was delicious and so fresh."</p>
+<p class="font-bold">- Michael B.</p>
+</div>
+<div class="flex flex-col items-center gap-4 p-6 rounded-lg bg-white dark:bg-accent-dark border border-accent-light dark:border-accent-dark">
+<img alt="Customer photo" class="w-20 h-20 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2ReoAl6z6zLbUvpZiimKt-u85x4Rv8DCjD5l03yxz4qVigahY9_DRu29UbyDebf0STtryQPmpx9tXwAWnuGKXgf0f1XEcXZrs1mNaxvBcPUy26uEuBjNtUJrSZ9jWd6CQFUEzkhoXuB1L2GV_b5PPMuIb1znniwkZQkY9kwI3DrH-7b-YWkGhPrf45UY25yoodUJVoxg7PF3ufGXifQFu61XF-KN3OTvD6tIbZP_8nUQ9CSfiFarSP5uoywT8JfdEIWTBwoq8_6D-"/>
+<p class="text-secondary-text-light dark:text-secondary-text-dark italic">"Absolutely authentic taste. You can tell they use high-quality ingredients. The packaging was also excellent. Highly recommend!"</p>
+<p class="font-bold">- Priya K.</p>
+</div>
+</div>
+</section>
+<section class="px-4 sm:px-6 md:px-10" id="contact">
+<div class="bg-accent-light dark:bg-accent-dark rounded-lg p-6 sm:p-8 md:p-12 text-center">
+<h2 class="text-3xl font-bold leading-tight tracking-[-0.015em] mb-4">Contact Us</h2>
+<p class="text-secondary-text-light dark:text-secondary-text-dark max-w-2xl mx-auto mb-8">We would love to hear from you! For orders or inquiries, please reach out to us through our phone numbers or on our Facebook page.</p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-12">
+<div class="flex flex-col gap-2 items-center">
+<span class="material-symbols-outlined text-4xl text-primary">call</span>
+<p class="font-semibold">Phone</p>
+<a class="text-secondary-text-light dark:text-secondary-text-dark hover:text-primary" href="tel:01607028470">01607028470</a>
+<a class="text-secondary-text-light dark:text-secondary-text-dark hover:text-primary" href="tel:01319762845">01319762845</a>
+</div>
+<div class="flex flex-col gap-2 items-center">
+<span class="material-symbols-outlined text-4xl text-primary">social_leaderboard</span>
+<p class="font-semibold">Facebook</p>
+<a class="text-secondary-text-light dark:text-secondary-text-dark hover:text-primary" href="https://www.facebook.com/nazifa.faiza.urmi?mibextid=rS40aB7S9Ucbxw6v" rel="noopener noreferrer" target="_blank">Visit our Page</a>
+</div>
+</div>
+</div>
+</section>
+<section class="px-4 sm:px-6 md:px-10">
+<div class="bg-white dark:bg-accent-dark rounded-lg p-6 sm:p-8 md:p-12 text-center border border-accent-light dark:border-accent-dark">
+<h2 class="text-3xl font-bold leading-tight tracking-[-0.015em] mb-4">Payment Methods</h2>
+<p class="text-secondary-text-light dark:text-secondary-text-dark max-w-2xl mx-auto mb-8">We accept multiple payment options for your convenience</p>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+<div class="flex flex-col items-center gap-3 p-4 rounded-lg bg-accent-light dark:bg-background-dark">
+<div class="w-16 h-16 flex items-center justify-center">
+<img src="https://download.logo.wine/logo/BKash/BKash-Logo.wine.png" alt="bKash" class="w-full h-full object-contain"/>
+</div>
+<p class="font-semibold text-sm">bKash</p>
+</div>
+<div class="flex flex-col items-center gap-3 p-4 rounded-lg bg-accent-light dark:bg-background-dark">
+<div class="w-16 h-16 flex items-center justify-center">
+<img src="Nagad-Logo.wine.svg" alt="Nagad" class="w-full h-full object-contain"/>
+</div>
+<p class="font-semibold text-sm">Nagad</p>
+</div>
+<div class="flex flex-col items-center gap-3 p-4 rounded-lg bg-accent-light dark:bg-background-dark">
+<div class="w-16 h-16 flex items-center justify-center">
+<img src="rocket_logo.png" alt="Rocket" class="w-full h-full object-contain"/>
+</div>
+<p class="font-semibold text-sm">Rocket</p>
+</div>
+<div class="flex flex-col items-center gap-3 p-4 rounded-lg bg-accent-light dark:bg-background-dark">
+<div class="w-16 h-16 flex items-center justify-center">
+<img src="https://cdn-icons-png.flaticon.com/512/3440/3440270.png" alt="Bank Transfer" class="w-full h-full object-contain"/>
+</div>
+<p class="font-semibold text-sm">Bank Transfer</p>
+</div>
+</div>
+<p class="text-sm text-secondary-text-light dark:text-secondary-text-dark mt-6">Cash on delivery also available within Dhaka city</p>
+</div>
+</section>
+<section class="px-4 sm:px-6 md:px-10" id="cart">
+<div class="bg-white dark:bg-accent-dark rounded-lg p-6 sm:p-8 md:p-12 border border-accent-light dark:border-accent-dark">
+<h2 class="text-3xl font-bold leading-tight tracking-[-0.015em] mb-6">Shopping Cart</h2>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Empty Cart Message -->
+<div id="empty-cart-message" class="lg:col-span-2 text-center py-12">
+<p class="text-secondary-text-light dark:text-secondary-text-dark text-lg">Your cart is empty. Start shopping to add items!</p>
+</div>
+<!-- Cart Items Container -->
+<div id="cart-items-container" class="lg:col-span-2 flex flex-col gap-4"></div>
+<!-- Cart Summary -->
+<div id="cart-summary" class="hidden">
+<div class="bg-accent-light dark:bg-background-dark rounded-lg p-6">
+<h3 class="text-xl font-bold mb-4">Order Summary</h3>
+<div class="flex flex-col gap-3">
+<div class="flex justify-between text-sm">
+<span class="text-secondary-text-light dark:text-secondary-text-dark">Subtotal</span>
+<span id="subtotal" class="font-semibold">0 BDT</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-secondary-text-light dark:text-secondary-text-dark">Delivery Fee</span>
+<span class="font-semibold">60 BDT</span>
+</div>
+<div class="flex justify-between text-sm text-primary">
+<span>Total Savings</span>
+<span id="savings" class="font-semibold">0 BDT</span>
+</div>
+<div class="border-t border-accent-light dark:border-accent-dark pt-3 mt-2">
+<div class="flex justify-between items-center">
+<span class="text-lg font-bold">Total</span>
+<span id="total-price" class="text-2xl font-bold text-primary">0 BDT</span>
+</div>
+</div>
+</div>
+<button id="checkout-btn" onclick="proceedCheckout()" class="w-full mt-6 flex items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-opacity-90 hidden">
+<span>Proceed to Checkout</span>
+</button>
+<button id="shopping-btn" class="w-full mt-3 flex items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-accent-light dark:bg-background-dark text-text-light dark:text-text-dark text-base font-bold leading-normal tracking-[0.015em] hover:bg-opacity-80 hidden">
+<span>Continue Shopping</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="border-t border-solid border-accent-light dark:border-accent-dark mt-10 md:mt-16 bg-background-light dark:bg-background-dark">
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 px-4 sm:px-6 md:px-10 py-8 text-center sm:text-left">
+<div class="flex flex-col items-center sm:items-start gap-4">
+<h3 class="text-lg font-bold font-bengali">স্বাদলহরী</h3>
+<p class="text-sm text-secondary-text-light dark:text-secondary-text-dark">Sharing traditional flavors, made with love.</p>
+</div>
+<div class="flex flex-col items-center sm:items-start gap-4">
+<h3 class="text-lg font-bold">Contact Us</h3>
+<p class="text-sm">
+<a class="hover:text-primary" href="tel:01607028470">01607028470</a>
+</p>
+<p class="text-sm">
+<a class="hover:text-primary" href="tel:01319762845">01319762845</a>
+</p>
+</div>
+<div class="flex flex-col items-center sm:items-start gap-4">
+<h3 class="text-lg font-bold">Follow Us</h3>
+<div class="flex gap-4">
+<a class="text-secondary-text-light dark:text-secondary-text-dark hover:text-primary" href="https://www.facebook.com/nazifa.faiza.urmi?mibextid=rS40aB7S9Ucbxw6v" rel="noopener noreferrer" target="_blank">
+<svg class="feather feather-facebook" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+</svg>
+</a>
+<a class="text-secondary-text-light dark:text-secondary-text-dark hover:text-primary" href="#">
+<svg class="feather feather-instagram" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<rect height="20" rx="5" ry="5" width="20" x="2" y="2"></rect>
+<path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+<line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+</svg>
+</a>
+<a class="text-secondary-text-light dark:text-secondary-text-dark hover:text-primary" href="#">
+<svg class="feather feather-twitter" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+</svg>
+</a>
+</div>
+</div>
+</div>
+<div class="text-center py-4 border-t border-solid border-accent-light dark:border-accent-dark">
+<p class="text-sm text-secondary-text-light dark:text-secondary-text-dark">© 2024 স্বাদলহরী. All Rights Reserved.</p>
+</div>
+</footer>
+</div>
+</div>
+</div>
+</div>
+<script>
+    // Shopping Cart Data
+    let cart = [];
+    const DELIVERY_FEE = 60;
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+    const closeIcon = document.getElementById('close-icon');
+
+    mobileMenuBtn.addEventListener('click', function() {
+        mobileMenu.classList.toggle('hidden');
+        menuIcon.classList.toggle('hidden');
+        closeIcon.classList.toggle('hidden');
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener('click', function(event) {
+        if (!mobileMenuBtn.contains(event.target) && !mobileMenu.contains(event.target)) {
+            mobileMenu.classList.add('hidden');
+            menuIcon.classList.remove('hidden');
+            closeIcon.classList.add('hidden');
+        }
+    });
+
+    // Add to Cart functionality
+    function addToCart(event) {
+        event.preventDefault();
+        const button = event.target.closest('button');
+        const product = button.dataset.product;
+        const price = parseInt(button.dataset.price);
+        const image = button.dataset.image;
+
+        // Check if product already in cart
+        const existingItem = cart.find(item => item.product === product);
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            cart.push({ product, price, image, quantity: 1 });
+        }
+
+        updateCart();
+        updateCartBadge();
+        showNotification(`${product} added to cart!`);
+    }
+
+    // Update Cart Display
+    function updateCart() {
+        const container = document.getElementById('cart-items-container');
+        const emptyMessage = document.getElementById('empty-cart-message');
+        const summary = document.getElementById('cart-summary');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        const shoppingBtn = document.getElementById('shopping-btn');
+
+        if (cart.length === 0) {
+            container.innerHTML = '';
+            emptyMessage.classList.remove('hidden');
+            summary.classList.add('hidden');
+            checkoutBtn.classList.add('hidden');
+            shoppingBtn.classList.add('hidden');
+            return;
+        }
+
+        emptyMessage.classList.add('hidden');
+        summary.classList.remove('hidden');
+        checkoutBtn.classList.remove('hidden');
+        shoppingBtn.classList.remove('hidden');
+
+        container.innerHTML = cart.map((item, index) => `
+            <div class="flex items-center justify-between pb-4 border-b border-accent-light dark:border-accent-dark">
+                <div class="flex items-center gap-4 flex-1">
+                    <img src="${item.image}" alt="${item.product}" class="w-20 h-20 object-cover rounded-lg"/>
+                    <div class="flex-1">
+                        <p class="font-semibold">${item.product}</p>
+                        <p class="text-sm text-secondary-text-light dark:text-secondary-text-dark">${item.price} BDT each</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-2">
+                        <button onclick="updateQuantity(${index}, -1)" class="w-8 h-8 rounded-full bg-accent-light dark:bg-background-dark flex items-center justify-center font-bold hover:bg-primary hover:text-white transition-colors">-</button>
+                        <span class="w-8 text-center font-semibold">${item.quantity}</span>
+                        <button onclick="updateQuantity(${index}, 1)" class="w-8 h-8 rounded-full bg-accent-light dark:bg-background-dark flex items-center justify-center font-bold hover:bg-primary hover:text-white transition-colors">+</button>
+                    </div>
+                    <p class="font-bold text-lg w-24 text-right">${item.price * item.quantity} BDT</p>
+                    <button onclick="removeFromCart(${index})" class="text-red-500 hover:text-red-700 ml-4 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        `).join('');
+
+        updateSummary();
+    }
+
+    // Update Quantity
+    function updateQuantity(index, change) {
+        cart[index].quantity += change;
+        if (cart[index].quantity <= 0) {
+            removeFromCart(index);
+        } else {
+            updateCart();
+            updateCartBadge();
+        }
+    }
+
+    // Remove From Cart
+    function removeFromCart(index) {
+        cart.splice(index, 1);
+        updateCart();
+        updateCartBadge();
+        showNotification('Item removed from cart');
+    }
+
+    // Update Cart Summary
+    function updateSummary() {
+        const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        const total = subtotal + DELIVERY_FEE;
+        
+        document.getElementById('subtotal').textContent = subtotal + ' BDT';
+        document.getElementById('total-price').textContent = total + ' BDT';
+        document.getElementById('savings').textContent = '0 BDT';
+    }
+
+    // Update Cart Badge
+    function updateCartBadge() {
+        const badge = document.querySelector('.absolute.bg-primary');
+        if (badge) {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            badge.textContent = totalItems;
+        }
+    }
+
+    // Show Notification
+    function showNotification(message) {
+        const notification = document.createElement('div');
+        notification.className = 'fixed bottom-6 right-6 bg-primary text-white px-6 py-3 rounded-lg shadow-lg z-50 animate-bounce';
+        notification.textContent = message;
+        document.body.appendChild(notification);
+        setTimeout(() => notification.remove(), 2000);
+    }
+
+    // Proceed to Checkout
+    function proceedCheckout() {
+        if (cart.length === 0) {
+            showNotification('Your cart is empty!');
+            return;
+        }
+        showNotification('Proceeding to checkout... This is a demo!');
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', updateCart);
+</script>
+</body></html>
