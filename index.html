@@ -326,29 +326,29 @@
 <h2 class="text-3xl font-bold leading-tight tracking-[-0.015em] mb-4">Payment Methods</h2>
 <p class="text-secondary-text-light dark:text-secondary-text-dark max-w-2xl mx-auto mb-8">We accept multiple payment options for your convenience</p>
 <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
-<div class="flex flex-col items-center gap-3 p-4 rounded-lg bg-accent-light dark:bg-background-dark">
+<div class="flex flex-col items-center gap-3 p-4 rounded-lg bg-accent-light dark:bg-background-dark hover:bg-primary dark:hover:bg-primary hover:shadow-lg hover:scale-110 transition-all duration-300 cursor-pointer">
 <div class="w-16 h-16 flex items-center justify-center">
 <img src="https://download.logo.wine/logo/BKash/BKash-Logo.wine.png" alt="bKash" class="w-full h-full object-contain"/>
 </div>
-<p class="font-semibold text-sm">bKash</p>
+<p class="font-semibold text-sm hover:text-white">bKash</p>
 </div>
-<div class="flex flex-col items-center gap-3 p-4 rounded-lg bg-accent-light dark:bg-background-dark">
+<div class="flex flex-col items-center gap-3 p-4 rounded-lg bg-accent-light dark:bg-background-dark hover:bg-primary dark:hover:bg-primary hover:shadow-lg hover:scale-110 transition-all duration-300 cursor-pointer">
 <div class="w-16 h-16 flex items-center justify-center">
 <img src="Nagad-Logo.wine.svg" alt="Nagad" class="w-full h-full object-contain"/>
 </div>
-<p class="font-semibold text-sm">Nagad</p>
+<p class="font-semibold text-sm hover:text-white">Nagad</p>
 </div>
-<div class="flex flex-col items-center gap-3 p-4 rounded-lg bg-accent-light dark:bg-background-dark">
+<div class="flex flex-col items-center gap-3 p-4 rounded-lg bg-accent-light dark:bg-background-dark hover:bg-primary dark:hover:bg-primary hover:shadow-lg hover:scale-110 transition-all duration-300 cursor-pointer">
 <div class="w-16 h-16 flex items-center justify-center">
 <img src="rocket_logo.png" alt="Rocket" class="w-full h-full object-contain"/>
 </div>
-<p class="font-semibold text-sm">Rocket</p>
+<p class="font-semibold text-sm hover:text-white">Rocket</p>
 </div>
-<div class="flex flex-col items-center gap-3 p-4 rounded-lg bg-accent-light dark:bg-background-dark">
+<div class="flex flex-col items-center gap-3 p-4 rounded-lg bg-accent-light dark:bg-background-dark hover:bg-primary dark:hover:bg-primary hover:shadow-lg hover:scale-110 transition-all duration-300 cursor-pointer">
 <div class="w-16 h-16 flex items-center justify-center">
 <img src="https://cdn-icons-png.flaticon.com/512/3440/3440270.png" alt="Bank Transfer" class="w-full h-full object-contain"/>
 </div>
-<p class="font-semibold text-sm">Bank Transfer</p>
+<p class="font-semibold text-sm hover:text-white">Bank Transfer</p>
 </div>
 </div>
 <p class="text-sm text-secondary-text-light dark:text-secondary-text-dark mt-6">Cash on delivery also available within Dhaka city</p>
@@ -595,10 +595,125 @@
             showNotification('Your cart is empty!');
             return;
         }
-        showNotification('Proceeding to checkout... This is a demo!');
+        showCheckoutForm();
+    }
+
+    // Show Checkout Form
+    function showCheckoutForm() {
+        const modal = document.getElementById('checkout-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    // Hide Checkout Form
+    function hideCheckoutForm() {
+        const modal = document.getElementById('checkout-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+
+    // Submit Checkout Form
+    function submitCheckoutForm() {
+        const name = document.getElementById('customer-name').value.trim();
+        const phone = document.getElementById('customer-phone').value.trim();
+        const address = document.getElementById('customer-address').value.trim();
+
+        // Validation
+        if (!name) {
+            showNotification('Please enter your name');
+            return;
+        }
+        if (!phone) {
+            showNotification('Please enter your phone number');
+            return;
+        }
+        if (!address) {
+            showNotification('Please enter your address');
+            return;
+        }
+
+        // Prepare order summary
+        const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        const total = subtotal + DELIVERY_FEE;
+        const cartSummary = cart.map(item => `${item.product} x${item.quantity}`).join(', ');
+
+        // Show success message
+        hideCheckoutForm();
+        showNotification(`Order placed! ${name}, we'll contact you at ${phone}`);
+        
+        // Reset form and cart
+        document.getElementById('checkout-form').reset();
+        cart = [];
+        updateCart();
+        updateCartBadge();
     }
 
     // Initialize
     document.addEventListener('DOMContentLoaded', updateCart);
 </script>
+
+<!-- Checkout Modal -->
+<div id="checkout-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-accent-dark rounded-lg shadow-2xl max-w-md w-full">
+        <div class="p-6 border-b border-accent-light dark:border-accent-dark">
+            <h2 class="text-2xl font-bold text-text-light dark:text-text-dark">Shipping Information</h2>
+        </div>
+        <form id="checkout-form" class="p-6 space-y-4">
+            <!-- Name Field -->
+            <div>
+                <label for="customer-name" class="block text-sm font-semibold text-text-light dark:text-text-dark mb-2">Full Name *</label>
+                <input 
+                    type="text" 
+                    id="customer-name" 
+                    placeholder="Enter your full name"
+                    class="w-full px-4 py-2 border border-accent-light dark:border-accent-dark rounded-lg bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary"
+                    required
+                />
+            </div>
+
+            <!-- Phone Field -->
+            <div>
+                <label for="customer-phone" class="block text-sm font-semibold text-text-light dark:text-text-dark mb-2">Phone Number *</label>
+                <input 
+                    type="tel" 
+                    id="customer-phone" 
+                    placeholder="01XXXXXXXXX"
+                    class="w-full px-4 py-2 border border-accent-light dark:border-accent-dark rounded-lg bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary"
+                    required
+                />
+            </div>
+
+            <!-- Address Field -->
+            <div>
+                <label for="customer-address" class="block text-sm font-semibold text-text-light dark:text-text-dark mb-2">Delivery Address *</label>
+                <textarea 
+                    id="customer-address" 
+                    placeholder="Enter your full delivery address"
+                    rows="3"
+                    class="w-full px-4 py-2 border border-accent-light dark:border-accent-dark rounded-lg bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary resize-none"
+                    required
+                ></textarea>
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex gap-3 pt-4">
+                <button 
+                    type="button" 
+                    onclick="hideCheckoutForm()"
+                    class="flex-1 px-4 py-2 border-2 border-primary text-primary font-bold rounded-lg hover:bg-accent-light dark:hover:bg-background-dark transition-colors"
+                >
+                    Cancel
+                </button>
+                <button 
+                    type="button" 
+                    onclick="submitCheckoutForm()"
+                    class="flex-1 px-4 py-2 bg-primary text-white font-bold rounded-lg hover:shadow-lg hover:scale-105 transition-all"
+                >
+                    Place Order
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
 </body></html>
